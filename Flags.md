@@ -1,0 +1,29 @@
+-o file saves it to file, and uses correct format for any image format. You can use .gif, .avi, .mp4 or most other formats. Example -o test.gif
+
+-d x y to generate images with width x and height y Example: -d 1920 1080
+
+-c x y to set the center (middle) of the image to x+iy Example: -c .2821 .01
+
+-z n to set how zoomed in it is. Example: -z 4.5123
+
+-i n to set how many iterations to compute. Should be roughly on par with zoom. Example: -i 50
+
+-p pattern what color pattern to use? Example: -p MOCHA Find more on the wiki
+
+Animation
+
+All flags after -a mean nothing if you aren't using -a. Make sure to use -a for gifs
+
+-a use it with no arguments after it to enable animation. You can use .gif, .mov, .mp4 and almost any other movie format Example: -a
+
+-cl uses OpenCL to grant a large (roughly 20x) speed boost. This only works with mandelbrot set, and has lots of limitations See the wiki to see how to set this up.
+
+-s seconds seconds of animation Example: -s 3.5
+
+-fps frames frames per second of animation Example: -fps 18
+
+-zps zoomps zoom per second. More specifically, CURRENT_ZOOM = BASE_ZOOM * (ZOOMPS) ** (t), where t is the time in seconds Example: -zps 2.3212
+
+-t threads number of threads to run. Default is your number of cores in your CPU, but if you want to use your computer, you should set it to less. Example: -t 2
+
+-f function a function. By default, it uses the mandelbrot set of power 2. It supports the cmath library in python, which unfortunately uses j as complex numbers. 1+2j is 1+2i in normal math. The mandelbrot set is -f 'z**2+c'. ** is pow, +-*/ all work. You can use pi e in your calculations to use those constants. See more on the wiki.
